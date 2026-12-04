@@ -99,12 +99,14 @@ async function launch(): Promise<Browser> {
 
 /** Draws every caption and title card as a transparent picture the size of the video. */
 async function drawCards(browser: Browser) {
-  const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 })
+  // The same page size as the game's (the interface is laid out in those pixels), drawn at the video's size.
+  const scale = flag('4k') ? 2 : 1
+  const page = await browser.newPage({ viewport: { width: size.width / scale, height: size.height / scale }, deviceScaleFactor: scale })
   await page.goto(`http://127.0.0.1:${port}/scripts/film/card.html`)
   await page.waitForFunction(() => Boolean(window.__filmCard))
   for (const shot of shots) {
     if (!shot.card) continue
-    await page.evaluate((card) => window.__filmCard(card), shot.card as Card)
+    await page.evaluate((card) => window.__filmCard(card), { ...shot.card, raised: !shot.clean } as Card)
     await page.screenshot({ path: join(root, 'cards', `${shot.id}.png`), omitBackground: true })
   }
   await page.close()

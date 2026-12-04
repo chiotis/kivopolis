@@ -10,7 +10,8 @@ npm install          # once, if you have not already
 npm run film         # the finished video (1080p, 60 frames a second)
 ```
 
-How long the full video takes depends on the computer: a Mac draws with its graphics chip and is much faster than a computer without one. Keep the Mac awake
+The full video is about 7,700 frames. On a MacBook Air with an M3 chip a test shot took 0.87 seconds a frame
+(slower in wide aerial views), so plan on about two hours; `--no-sharp` is quicker. Keep the Mac awake
 and on power until it ends. The first run also installs the browser it uses and, if your Mac has no
 ffmpeg, a copy of ffmpeg into `node_modules`.
 
