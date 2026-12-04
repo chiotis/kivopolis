@@ -13,6 +13,7 @@ import { sharedAtlas, tilePixels } from '../voxel/atlas'
 import { tileUV } from '../voxel/mesher'
 import { keys, movementKeys, viewMode } from './camera'
 import { blockInput } from './player'
+import { film } from './film'
 
 const PX = 16
 
@@ -128,7 +129,7 @@ export function HeldItem() {
     gl.render(scene, camera)
 
     const game = useGame.getState()
-    const visible = game.screen === 'game' && game.mode === 'explore' && !viewMode.third && !game.photo
+    const visible = game.screen === 'game' && game.mode === 'explore' && !viewMode.third && !game.photo && !film.shot
     if (!visible) return
     const dt = Math.min(elapsed, 0.05)
     const s = rig.state

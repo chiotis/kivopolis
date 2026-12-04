@@ -16,6 +16,7 @@ import { playerState } from './player'
 import { OVERVIEW_PAN } from './view'
 import { BALBIDES, TRACK } from '../game/blueprints/stadium'
 import { isBuildingTour, tourLength, tourShot } from './tours'
+import { film } from './film'
 
 export const movementKeys = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowleft', 'arrowdown', 'arrowright', 'shift', ' ', 'c'])
 export const keys = new Set<string>()
@@ -239,10 +240,17 @@ export function CameraRig({ view, player, marker }: {
       if (memory.settle > 0.7 || camera.position.distanceTo(eye) < 0.05) smooth = 1
     }
 
+    // Recording the presentation video (development only): the script places the camera itself.
+    if (film.shot) {
+      eye.set(...film.shot.eye)
+      center.set(...film.shot.look)
+      smooth = 1
+    }
+
     const lens = camera as PerspectiveCamera
-    const fov = exploring && !viewMode.third ? state.settings.fov : 43
+    const fov = film.shot?.fov ?? (exploring && !viewMode.third ? state.settings.fov : 43)
     if (Math.abs(lens.fov - fov) > 0.05) {
-      lens.fov = MathUtils.lerp(lens.fov, fov, state.settings.reducedMotion ? 1 : 1 - Math.exp(-dt * 6))
+      lens.fov = film.shot ? fov : MathUtils.lerp(lens.fov, fov, state.settings.reducedMotion ? 1 : 1 - Math.exp(-dt * 6))
       lens.updateProjectionMatrix()
     }
     camera.position.lerp(eye, smooth)
