@@ -17,6 +17,7 @@ import { Animals } from './Animals'
 import { SiteGuide } from './SiteGuide'
 import { Others } from './Others'
 import { Capture } from './Capture'
+import { film } from './film'
 
 function Fallback() {
   return (
@@ -43,8 +44,8 @@ export function World({ blueprint, marker }: { blueprint: boolean; marker: RefOb
   const quality = useGame((state) => state.settings.quality)
   const [factor, setFactor] = useState(0.72)
   const coarse = window.matchMedia('(pointer: coarse)').matches
-  const dpr = quality === 'low' ? 1 : quality === 'high' ? Math.min(devicePixelRatio, 1.75)
-    : Math.min(devicePixelRatio, MathUtils.lerp(0.85, coarse ? 1.22 : 1.55, factor))
+  const dpr = film.dpr ?? (quality === 'low' ? 1 : quality === 'high' ? Math.min(devicePixelRatio, 1.75)
+    : Math.min(devicePixelRatio, MathUtils.lerp(0.85, coarse ? 1.22 : 1.55, factor)))
   const shadows = quality === 'high' || (quality === 'auto' && !coarse)
   // View distance in world units (the island is 72 across) and corner shading follow quality.
   const distance = quality === 'low' ? 44 : quality === 'auto' && coarse ? 60 : Infinity

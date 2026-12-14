@@ -113,4 +113,6 @@ if (import.meta.env.DEV) {
     .then(([player, herd, dropState, actions, inventory]) => {
       Object.assign(window, { __polis: { player: player.playerState, herd: herd.herd, drops: dropState.drops, apply: actions.apply, inventory: inventory.useInventory } })
     })
+  // The presentation video's recording script (scripts/film) sets up its scenes through this.
+  void import('./world/filmApi').then(({ filmApi }) => Object.assign(window, { __polisFilm: filmApi }))
 }
